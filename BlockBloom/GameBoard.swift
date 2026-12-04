@@ -91,6 +91,9 @@ class GameBoard {
             grid[r][c]      = true
             colorGrid[r][c] = color
 
+            // Eski bg node'u kaldır (buildGrid'den kalan veya önceki clearCell'den)
+            cellNodes[r][c].removeFromParent()
+
             let node = makeBlockNode(cellSize: cellSize, color: color)
             node.position  = cellCenter(row: r, col: c)
             node.zPosition = 2

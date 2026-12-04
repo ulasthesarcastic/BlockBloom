@@ -26,9 +26,10 @@ class GameScene: SKScene {
     private var isGameOver = false
 
     // MARK: - Power-up state
-    private var bombUsedCount    = 0
-    private var lifeUsedThisGame = false
-    private var isBombMode       = false
+    private var bombUsedCount       = 0
+    private var lifeUsedThisGame    = false
+    private var isBombMode          = false
+    private var bombModeJustActivated = false
     private var bombGhostNodes: [SKNode] = []
 
     // MARK: - UI
@@ -228,9 +229,10 @@ class GameScene: SKScene {
         gameOverNode?.removeFromParent()
         gameOverNode = nil
         // Per-game power-up resets
-        bombUsedCount    = 0
-        lifeUsedThisGame = false
-        isBombMode       = false
+        bombUsedCount         = 0
+        lifeUsedThisGame      = false
+        isBombMode            = false
+        bombModeJustActivated = false
         clearBombGhost()
         hideBombModeIndicator()
         updateBombButton()
@@ -386,6 +388,11 @@ class GameScene: SKScene {
 
         // Bomba modu bırakma
         if isBombMode {
+            // Bomba butonuna basışın kendi touchesEnded'ı — yoksay
+            if bombModeJustActivated {
+                bombModeJustActivated = false
+                return
+            }
             clearBombGhost()
             isBombMode = false
             hideBombModeIndicator()
@@ -871,6 +878,7 @@ class GameScene: SKScene {
     private func activateBombMode() {
         bombUsedCount += 1
         isBombMode = true
+        bombModeJustActivated = true
         updateBombButton()
         showBombModeIndicator()
         impactMedium.impactOccurred()
